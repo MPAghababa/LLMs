@@ -34,7 +34,7 @@ I removed the simulation labels from the alert logic and replayed the saved retr
 | --- | --- |
 | [Threadline · Graph RAG](graph_rag/) | Follow two paths to the same pair of sandals and see which one cites the wrong occasion. |
 | [Off Menu · Two-tower retrieval](two_tower/) | Pick between two blind shortlists, then see how five ranking methods performed on 10,000 Yelp reviews. |
-| [Rental pricing](airbnb/AirbnbPricing_final.ipynb) | Inspect how listing text and structured features feed a simulated pricing policy. Review counts serve as a demand proxy. |
+| [Night Shift · Rental pricing](airbnb/) | How many booked nights can a higher rate afford to lose? Compare 81 rates under three demand scenarios. | |
 | [Property search](real_estate/RealEstateFinal.ipynb) | Trace how particle swarm optimization rewrites a search query before vector retrieval over Ames housing data. |
 
 ## Running the notebooks
