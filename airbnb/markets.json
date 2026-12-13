@@ -1,0 +1,150 @@
+{
+  "rows": 14822,
+  "markets": [
+    {
+      "city": "Boston",
+      "room": "Entire home/apt",
+      "count": 445,
+      "q1": 14500,
+      "rate": 18800,
+      "q3": 25000
+    },
+    {
+      "city": "Boston",
+      "room": "Private room",
+      "count": 244,
+      "q1": 5500,
+      "rate": 7000,
+      "q3": 9500
+    },
+    {
+      "city": "Boston",
+      "room": "Shared room",
+      "count": 14,
+      "q1": 5000,
+      "rate": 6650,
+      "q3": 8500
+    },
+    {
+      "city": "Chicago",
+      "room": "Entire home/apt",
+      "count": 416,
+      "q1": 9900,
+      "rate": 12900,
+      "q3": 20000
+    },
+    {
+      "city": "Chicago",
+      "room": "Private room",
+      "count": 280,
+      "q1": 4500,
+      "rate": 5900,
+      "q3": 7900
+    },
+    {
+      "city": "Chicago",
+      "room": "Shared room",
+      "count": 21,
+      "q1": 2000,
+      "rate": 2500,
+      "q3": 4500
+    },
+    {
+      "city": "DC",
+      "room": "Entire home/apt",
+      "count": 778,
+      "q1": 11000,
+      "rate": 15900,
+      "q3": 30000
+    },
+    {
+      "city": "DC",
+      "room": "Private room",
+      "count": 336,
+      "q1": 6475,
+      "rate": 8450,
+      "q3": 10925
+    },
+    {
+      "city": "DC",
+      "room": "Shared room",
+      "count": 27,
+      "q1": 3000,
+      "rate": 4500,
+      "q3": 5650
+    },
+    {
+      "city": "LA",
+      "room": "Entire home/apt",
+      "count": 2634,
+      "q1": 10200,
+      "rate": 14900,
+      "q3": 22775
+    },
+    {
+      "city": "LA",
+      "room": "Private room",
+      "count": 1679,
+      "q1": 5000,
+      "rate": 7000,
+      "q3": 9100
+    },
+    {
+      "city": "LA",
+      "room": "Shared room",
+      "count": 195,
+      "q1": 2600,
+      "rate": 3900,
+      "q3": 5000
+    },
+    {
+      "city": "NYC",
+      "room": "Entire home/apt",
+      "count": 3248,
+      "q1": 12000,
+      "rate": 16000,
+      "q3": 22500
+    },
+    {
+      "city": "NYC",
+      "room": "Private room",
+      "count": 3016,
+      "q1": 5500,
+      "rate": 7000,
+      "q3": 9500
+    },
+    {
+      "city": "NYC",
+      "room": "Shared room",
+      "count": 151,
+      "q1": 3850,
+      "rate": 5000,
+      "q3": 7500
+    },
+    {
+      "city": "SF",
+      "room": "Entire home/apt",
+      "count": 814,
+      "q1": 15900,
+      "rate": 22500,
+      "q3": 35000
+    },
+    {
+      "city": "SF",
+      "room": "Private room",
+      "count": 501,
+      "q1": 8000,
+      "rate": 10000,
+      "q3": 14500
+    },
+    {
+      "city": "SF",
+      "room": "Shared room",
+      "count": 23,
+      "q1": 5250,
+      "rate": 7000,
+      "q3": 9750
+    }
+  ],
+  "sha256": "24e246b395754abce8c4551c35b69f8df5ce312054291933ffc2b287f27ed4a3"
+}
