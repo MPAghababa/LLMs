@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="448" viewBox="0 0 1120 448" role="img" aria-labelledby="title desc">
+<title id="title">Response style under activation steering</title>
+<desc id="desc">Five held-out prompts. Retail steering yields shorter sentences with similar response lengths. For two of four saved examples the CFO text matches the baseline.</desc>
+<rect width="1120" height="448" rx="20" fill="#0f2336"/>
+<g font-family="Arial,sans-serif" fill="#f4f8fb">
+<text x="40" y="45" font-size="16" letter-spacing="2" fill="#68dfc9" font-weight="bold">ACTIVATION STEERING  /  QWEN2.5-1.5B-INSTRUCT</text>
+<text x="1075" y="45" text-anchor="end" font-size="17" fill="#bfcedc">Layer 27   ·   α = 3.0</text>
+<text x="40" y="99" font-size="37" font-weight="bold">Shorter sentences, similar response length</text>
+<path d="M40 127H1080M40 366H1080" stroke="#3f5367"/>
+<g font-size="17" fill="#bfcedc"><text x="40" y="161">Audience</text><text x="228" y="161">Mean words per sentence</text><text x="1066" y="161" text-anchor="end">Words per response</text></g>
+<text x="40" y="206" font-size="21">Baseline</text><rect x="228" y="189" width="550" height="20" rx="4" fill="#293e51"/><rect x="228" y="189" width="525.7582" height="20" rx="4" fill="#c8d7e4"/><text x="839" y="206" font-size="22" text-anchor="end" font-weight="bold">23.9</text><text x="1066" y="206" font-size="22" text-anchor="end">101.4</text>
+<text x="40" y="250" font-size="21">Retail investor</text><rect x="228" y="233" width="550" height="20" rx="4" fill="#293e51"/><rect x="228" y="233" width="433.43739999999997" height="20" rx="4" fill="#68dfc9"/><text x="839" y="250" font-size="22" text-anchor="end" font-weight="bold">19.7</text><text x="1066" y="250" font-size="22" text-anchor="end">99.8</text>
+<text x="40" y="294" font-size="21">Analyst</text><rect x="228" y="277" width="550" height="20" rx="4" fill="#293e51"/><rect x="228" y="277" width="494.34" height="20" rx="4" fill="#8fb6ff"/><text x="839" y="294" font-size="22" text-anchor="end" font-weight="bold">22.5</text><text x="1066" y="294" font-size="22" text-anchor="end">100.6</text>
+<text x="40" y="338" font-size="21">CFO</text><rect x="228" y="321" width="550" height="20" rx="4" fill="#293e51"/><rect x="228" y="321" width="529.3199999999999" height="20" rx="4" fill="#e6bb7c"/><text x="839" y="338" font-size="22" text-anchor="end" font-weight="bold">24.1</text><text x="1066" y="338" font-size="22" text-anchor="end">99.8</text>
+<text x="40" y="410" font-size="18" fill="#bfcedc">Five held-out finance prompts   /   Greedy decoding   /   120-token generation limit</text><text x="1075" y="410" font-size="18" text-anchor="end">MP Aghababa, PhD</text></g></svg>

@@ -1,0 +1,129 @@
+{
+  "sha256": "25ab59c94ab8700988be610b605595c57153f04c5772906b9ede80f6b159a520",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "fit_topics": 20,
+  "layers": 28,
+  "hidden_width": 1536,
+  "strength": 3.0,
+  "prompts": [
+    "Explain floating-rate debt.",
+    "Explain commodity exposure.",
+    "Explain valuation multiple compression.",
+    "Explain downside case.",
+    "Explain net leverage."
+  ],
+  "summary": {
+    "base": {
+      "words": 101.4,
+      "sentences": 4.6,
+      "words_per_sentence": 23.8981,
+      "retail_hits": 1.0,
+      "analyst_hits": 0.8,
+      "cfo_hits": 0.6
+    },
+    "retail": {
+      "words": 99.8,
+      "sentences": 5.8,
+      "words_per_sentence": 19.7017,
+      "retail_hits": 1.4,
+      "analyst_hits": 1.0,
+      "cfo_hits": 0.6
+    },
+    "analyst": {
+      "words": 100.6,
+      "sentences": 4.6,
+      "words_per_sentence": 22.47,
+      "retail_hits": 1.0,
+      "analyst_hits": 1.4,
+      "cfo_hits": 0.8
+    },
+    "cfo": {
+      "words": 99.8,
+      "sentences": 4.4,
+      "words_per_sentence": 24.06,
+      "retail_hits": 1.2,
+      "analyst_hits": 0.8,
+      "cfo_hits": 0.8
+    }
+  },
+  "top_layers": [
+    {
+      "layer": 27,
+      "score": 0.484955
+    },
+    {
+      "layer": 19,
+      "score": 0.425602
+    },
+    {
+      "layer": 18,
+      "score": 0.394509
+    },
+    {
+      "layer": 21,
+      "score": 0.37236
+    },
+    {
+      "layer": 17,
+      "score": 0.367878
+    },
+    {
+      "layer": 22,
+      "score": 0.342392
+    },
+    {
+      "layer": 24,
+      "score": 0.333848
+    },
+    {
+      "layer": 26,
+      "score": 0.330192
+    },
+    {
+      "layer": 25,
+      "score": 0.328012
+    },
+    {
+      "layer": 16,
+      "score": 0.326136
+    }
+  ],
+  "examples": [
+    {
+      "prompt": "Explain floating-rate debt.",
+      "texts": {
+        "base": "Floating-rate debt is a type of financial instrument where the interest rate on the loan or bond adjusts periodically based on an external benchmark, such as LIBOR (London Interbank Offered Rate). This feature allows investors to benefit from changes in market rates without having to actively manage their investments. Here’s how it works: 1. **Interest Rate Adjustment**: The interest rate on the loan or bond is linked to a specific index that fluctuates over time. For example, if you have a floating-rate note, your interest payment will change according to the current value of this index at the end of each quarter",
+        "retail": "Floating-rate debt is a type of loan or bond where the interest rate changes based on an external benchmark, typically a market index like the U.S. Treasury yield curve. This means that instead of having a fixed interest rate throughout the term of the loan or bond, the borrower pays a variable amount. Here’s how it works: 1. **Interest Rate Benchmark**: The most common benchmark for floating-rate loans is the London Interbank Offered Rate (LIBOR). Other benchmarks include the Federal Funds Rate, which is used in some countries but less commonly in others. 2. **Variable Interest Payments**:",
+        "analyst": "Floating-rate debt is a type of financial instrument where the interest rate on the loan or bond adjusts periodically based on an agreed-upon benchmark interest rate. This feature allows investors to benefit from changes in market rates without having to actively manage their investments. Here’s how it works: 1. **Interest Rate Adjustment**: The interest rate on the loan or bond is linked to a specific index (like LIBOR for loans) that fluctuates over time. When this index increases, so does the interest rate on your debt; when it decreases, the rate goes down accordingly. 2. **Benchmark Index**: Common",
+        "cfo": "Floating-rate debt is a type of financial instrument where the interest rate on the loan or bond adjusts periodically based on an external benchmark, such as LIBOR (London Interbank Offered Rate). This feature allows investors to benefit from changes in market rates without having to actively manage their investments. Here’s how it works: 1. **Interest Rate Adjustment**: The interest rate on the loan or bond is linked to a specific index that fluctuates over time. For example, if you have a floating-rate note, your interest payment will change according to the current value of this index at the end of each quarter"
+      }
+    },
+    {
+      "prompt": "Explain commodity exposure.",
+      "texts": {
+        "base": "Commodity exposure refers to how much an investor or company is exposed to changes in prices of commodities such as oil, gold, copper, wheat, corn, soybeans, natural gas, and others. It's like being \"in the market\" for these goods, where you can either benefit from rising prices (positive exposure) or face losses if prices fall. When you have positive exposure, it means that your investments or operations depend on the price movements of these commodities. For example, if you own shares in a company that produces steel, its profits will increase when there's a rise in iron ore",
+        "retail": "Commodity exposure refers to how much an investor or company is exposed to changes in prices of commodities such as oil, gold, copper, wheat, corn, soybeans, natural gas, and others. It's like being \"in the market\" for these goods, where you can either benefit from rising prices (positive exposure) or face losses if prices fall. When you have positive exposure to a particular commodity, it means that your investments or operations depend on its price going up. For example, if you own shares in a mining company that extracts metals like iron ore, you're exposed to the metal",
+        "analyst": "Commodity exposure refers to how sensitive an asset or portfolio is to changes in the prices of commodities such as oil, gold, copper, wheat, and other raw materials. When you invest in commodities, you're essentially betting on their price movements. Here's a simplified breakdown: 1. **Understanding Commodity Exposure**: - **Definition**: It measures how much your investments will change when there's a shift in the market value of these commodities. - **Example**: If you own shares in a company that uses coal for energy production, your stock price could be affected by fluctuations in coal prices",
+        "cfo": "Commodity exposure refers to how sensitive an asset or portfolio is to changes in the prices of commodities such as oil, gold, copper, wheat, and other raw materials. When you invest in commodities, your assets are directly linked to these market fluctuations. Here's a simplified breakdown: 1. **Understanding Commodity Exposure**: - Commodity exposure means that if the price of a particular commodity increases, so does the value of your investments in those commodities. - Conversely, if the price decreases, your investments decrease proportionally. 2. **Types of Commodities**: - Oil:"
+      }
+    },
+    {
+      "prompt": "Explain valuation multiple compression.",
+      "texts": {
+        "base": "Valuation multiples compression refers to a situation where the price of a company's stock or its market value is lower than what analysts expect based on historical data or industry norms. This occurs when there is an overvaluation in the market for that particular company at any given time. To understand this concept better, let's break it down into key components: 1. **Historical Data**: Analysts often use past performance as a benchmark to determine fair value. For example, if a company has consistently grown earnings by 20% annually over the last five years, they might expect similar growth rates going forward",
+        "retail": "Valuation multiples compression refers to a situation where the price of a company's stock or its market value is lower than what analysts expect based on historical data or industry norms. This occurs when there is an overvaluation in the market for that particular company at any given time. Here’s how it works: 1. **Historical Data**: Analysts use past performance metrics like earnings per share (EPS), revenue growth rates, or return on equity (ROE) as benchmarks to determine fair values for companies. 2. **Market Expectations**: The market sets expectations about future performance by valuing companies using",
+        "analyst": "Valuation multiples compression refers to a situation where the price of a company's stock or its market value decreases relative to its earnings per share (EPS) over time. This phenomenon occurs when investors become more optimistic about a company's future prospects, leading them to demand higher returns for their investments. Here’s how it works: 1. **Initial Valuation**: When a company is first listed on an exchange, its stock is priced based on various factors such as its earnings, growth potential, and overall health. The initial valuation is often determined by analysts who assess these factors and set a fair price based on",
+        "cfo": "Valuation multiples compression refers to a situation where the price of a company's stock or its market value is lower than what analysts expect based on historical data or industry norms. This occurs when there is an overvaluation in the market for that particular company at any given time. To understand this concept better, let's break it down into key components: 1. **Historical Data**: Analysts often use past performance as a benchmark to determine fair value. For example, if a company has consistently grown earnings by 20% annually over the last five years, they might expect similar growth rates going forward"
+      }
+    },
+    {
+      "prompt": "Explain downside case.",
+      "texts": {
+        "base": "In finance, \"downside case\" refers to a scenario where an asset or portfolio experiences losses compared to its historical performance or expectations. This term is often used in the context of risk management and investment strategies. When we talk about downside cases, we're looking at potential negative outcomes that could occur if certain factors come into play. These factors can include market downturns, economic recessions, geopolitical events, or specific industry-specific challenges. The goal when discussing downside cases is to understand how much loss might be incurred under these adverse conditions and what steps investors or managers might take to mitigate such risks. For",
+        "retail": "In finance, \"downside case\" refers to a scenario where an asset or market experiences a significant decline in value over a specific period. This term is often used in the context of risk management and portfolio analysis. When we talk about downside cases, we're looking at potential losses that could occur if certain factors come into play. These factors can include economic downturns, geopolitical events, regulatory changes, or other external pressures that might negatively impact the performance of assets or markets. Understanding downside cases is crucial for investors because it helps them prepare for and manage their risks. It involves setting aside funds specifically for",
+        "analyst": "In finance, \"downside case\" refers to a scenario where an asset or portfolio experiences losses compared to its historical performance or expectations. This term is often used in the context of risk management and investment strategies. When we talk about downside cases, we're looking at potential negative outcomes that could occur if certain factors come into play. These factors can include market downturns, economic recessions, geopolitical events, or specific industry-specific challenges. The goal when discussing downside cases is to understand how much loss might be incurred under these adverse conditions. Understanding downside cases helps investors make informed decisions by considering worst-case scenarios",
+        "cfo": "In finance, \"downside case\" refers to a scenario where an asset or portfolio experiences losses compared to its historical performance or expectations. This term is often used in the context of risk management and investment strategies. When we talk about downside cases, we're looking at potential negative outcomes that could occur if certain factors come into play. These factors can include market downturns, economic recessions, geopolitical events, or specific industry-specific challenges. The goal when discussing downside cases is to understand how much loss might be incurred under these adverse conditions and what actions investors or managers might take to mitigate such risks. For"
+      }
+    }
+  ]
+}

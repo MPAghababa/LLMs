@@ -1,0 +1,2 @@
+# CPU analysis and tests. The model notebook manages inference dependencies.
+numpy>=1.24,<3
