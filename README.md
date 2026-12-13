@@ -35,7 +35,7 @@ I removed the simulation labels from the alert logic and replayed the saved retr
 | [Threadline · Graph RAG](graph_rag/) | Follow two paths to the same pair of sandals and see which one cites the wrong occasion. |
 | [Off Menu · Two-tower retrieval](two_tower/) | Pick between two blind shortlists, then see how five ranking methods performed on 10,000 Yelp reviews. |
 | [Night Shift · Rental pricing](airbnb/) | How many booked nights can a higher rate afford to lose? Compare 81 rates under three demand scenarios. | |
-| [Property search](real_estate/RealEstateFinal.ipynb) | Trace how particle swarm optimization rewrites a search query before vector retrieval over Ames housing data. |
+| [The $500 Gap · Property search](real_estate/) | Inspect a PSO query rewrite and find the smallest changes that turn zero matches into a shortlist. |
 
 ## Running the notebooks
 
