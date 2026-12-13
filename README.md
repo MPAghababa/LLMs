@@ -32,7 +32,7 @@ I removed the simulation labels from the alert logic and replayed the saved retr
 
 | Notebook | What to inspect |
 | --- | --- |
-| [Graph-based product search](graph_rag/querying_graph_db_with_Langchain_final_posted.ipynb) | Follow a request from occasion and clothing preferences through Neo4j queries to catalog matches. |
+| [Threadline · Graph RAG](graph_rag/) | Follow two paths to the same pair of sandals and see which one cites the wrong occasion. |
 | [Off Menu · Two-tower retrieval](two_tower/) | Pick between two blind shortlists, then see how five ranking methods performed on 10,000 Yelp reviews. |
 | [Rental pricing](airbnb/AirbnbPricing_final.ipynb) | Inspect how listing text and structured features feed a simulated pricing policy. Review counts serve as a demand proxy. |
 | [Property search](real_estate/RealEstateFinal.ipynb) | Trace how particle swarm optimization rewrites a search query before vector retrieval over Ames housing data. |
