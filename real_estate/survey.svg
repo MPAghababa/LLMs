@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="t d">
+<title id="t">The $500 Gap</title>
+<desc id="d">Two historical Ames sales match a search. Both are coded Partial. Restrict to Normal sales and the smallest budget increase that finds a match is $500. Buildings are illustrative.</desc>
+<defs>
+ <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#d9e4f1" stroke-width="1.35"/></pattern>
+ <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="#6992bc" stroke-width="1"/></pattern>
+ <pattern id="siding" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 6H7" stroke="#92b7d7" stroke-width="1"/></pattern>
+ <g id="window" fill="#f4f8ff" stroke="#123e82" stroke-width="2"><path d="M0 0H28V39H0Z"/><path d="M14 0V39M0 18H28M-3 41H31"/></g>
+ <g id="tree" stroke="#315d95" stroke-width="1.6" fill="#f6faff"><path d="M0 0V-108L-34 -43H-21L-43 -11H43L21 -43H34L0 -108Z" fill="url(#hatch)"/><path d="M0 0V-89M0 -19L23 -37M0 -38L-13 -50"/></g>
+ <g id="stamp" fill="#bb3f23" font-family="Arial,sans-serif" font-size="17" font-weight="bold" letter-spacing="2"><rect x="-62" y="-23" width="124" height="34" stroke="#bb3f23" stroke-width="2.5" fill="#fff7ec"/><text text-anchor="middle" y="0">PARTIAL</text></g>
+</defs>
+<rect width="1200" height="540" fill="#f6faff"/>
+<rect width="1200" height="540" fill="url(#grid)"/>
+<g font-family="Arial,sans-serif" fill="#123e82">
+<path d="M32 25H1168V514H32Z M32 74H1168 M32 455H1168 M598 182V455" fill="none" stroke="#123e82" stroke-width="1.4"/>
+<g font-family="monospace" font-size="16" letter-spacing="1">
+<text x="55" y="56">AMES  /  IOWA     +     2006–2010</text><text x="1144" y="56" text-anchor="end">PROPERTY SEARCH    /    MP AGHABABA, PhD</text>
+</g>
+<text x="53" y="148" font-size="66" font-weight="bold" letter-spacing="-3">The $500 Gap</text>
+<text x="1144" y="117" font-size="24" text-anchor="end" font-weight="bold">$200,000 max   ·   2,000+ sq ft</text>
+<text x="1144" y="148" font-size="21" text-anchor="end">3+ bedrooms   ·   Excellent kitchen</text>
+<g fill="#f6faff" stroke="#123e82" stroke-width="2.4" stroke-linejoin="round">
+<use xlink:href="#tree" x="111" y="371"/><use xlink:href="#tree" x="511" y="371"/>
+<path d="M151 370V282H444V370Z"/><path d="M151 370V282H444V370Z" fill="url(#siding)"/>
+<path d="M387 250V192H410V250Z"/><path d="M139 288L182 210H414L457 288Z" fill="url(#hatch)"/>
+<path d="M196 370V260L287 179L378 260V370Z"/><path d="M196 370V260L287 179L378 260V370Z" fill="url(#siding)"/>
+<path d="M182 268L287 172L392 268L385 274L287 186L189 274Z"/>
+<path d="M267 370V311H307V370Z" fill="#c2d9ef"/><path d="M284 370V311M264 308H310"/>
+<use xlink:href="#window" x="219" y="306"/><use xlink:href="#window" x="324" y="306"/><use xlink:href="#window" x="272" y="226"/><use xlink:href="#window" x="398" y="306"/>
+<path d="M69 371H557M245 376H326M235 381H336"/>
+<use xlink:href="#tree" x="674" y="371"/><use xlink:href="#tree" x="1099" y="371"/>
+<path d="M711 371V254H1050V371Z"/><path d="M711 371V254H1050V371Z" fill="url(#siding)"/>
+<path d="M746 230V187H767V230Z"/><path d="M693 266L770 198H995L1068 266Z" fill="url(#hatch)"/>
+<path d="M769 371V247L841 190L915 247V371Z"/><path d="M769 371V247L841 190L915 247V371Z" fill="url(#siding)"/>
+<path d="M758 247L841 180L924 247L918 254L841 192L764 254Z"/>
+<use xlink:href="#window" x="827" y="227"/><use xlink:href="#window" x="729" y="303"/><use xlink:href="#window" x="787" y="303"/><use xlink:href="#window" x="866" y="303"/>
+<path d="M821 371V304H859V371Z" fill="#c2d9ef"/><path d="M930 371V302H1033V371Z" fill="#e3eff9"/>
+<path d="M930 318H1033M930 335H1033M930 352H1033M640 371H1122M804 376H882M794 381H892"/>
+</g>
+<use xlink:href="#stamp" transform="translate(471 253) rotate(-9)"/><use xlink:href="#stamp" transform="translate(1050 248) rotate(-9)"/>
+<g font-size="22" font-weight="bold" text-anchor="middle"><text x="314" y="424">#1299   /   $160,000   /   5,642 sq ft</text><text x="883" y="424">#524   /   $184,750   /   4,676 sq ft</text></g>
+<rect x="32" y="455" width="1136" height="59" fill="#123e82"/>
+<text x="56" y="492" fill="#ffffff" font-size="22" font-weight="bold">Two matches. What changes when you require a sale coded Normal?</text>
+<text x="1144" y="492" text-anchor="end" fill="#d2e5ff" font-size="15">Illustrative elevations</text></g></svg>
