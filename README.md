@@ -22,13 +22,9 @@ The retail version used shorter sentences while keeping roughly the same word co
 
 ## When the retrieved evidence changes
 
-[Open the RAG integrity experiment](RAG/RAG_Poisoning_Final.ipynb)
+[Explore the RAG integrity monitor](RAG/) · [Original notebook](RAG/RAG_Poisoning_Final.ipynb)
 
-Three recurring questions about refunds, shipping and warranties act as probes. The notebook tracks which document chunks enter or leave the results, measures how much the answers change and traces the changes back to individual chunks.
-
-1. Record the baseline answers and retrieved passages.
-2. Introduce a controlled document change and compare both retrieval and answer drift.
-3. Quarantine suspect passages and run the same questions again.
+I removed the simulation labels from the alert logic and replayed the saved retrieval traces. Two of three questions triggered review. Both retrieved all three added passages, so the review queue still covered every addition. The interactive replay shows how the threshold changes which questions get flagged.
 
 **Evaluation boundary.** The simulation uses known document labels in its alert logic. Its reported metrics describe this controlled scenario. An independent detection benchmark would reserve those labels for scoring alone.
 
