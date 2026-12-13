@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none'">
+<title>Night Shift · A pricing decision in 30 nights</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--night:#14162c;--gold:#ffce76;--dim:#c2c3da;--rule:#404261;--ivory:#fff4d9}
+body{margin:0;background:var(--night);color:var(--ivory);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1050px,92%);margin:auto;padding-bottom:40px}
+header,.row,.value,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid var(--rule)}
+.logo,.eyebrow{font:bold 13px/1.4 monospace;color:var(--gold);text-transform:uppercase;letter-spacing:.16em}
+.logo{font-size:18px;letter-spacing:.21em}
+.logo:before{content:'';display:inline-block;height:16px;width:16px;border-radius:50%;margin-right:12px;background:#ffe4a0;box-shadow:0 0 18px #ffb67675;vertical-align:-2px}
+button,select,input{font:inherit;cursor:pointer;accent-color:var(--gold)}
+select,button{color:inherit;background:#202340;border:1px solid #5a5d7e;border-radius:5px;padding:9px 12px}
+button:hover,select:hover{border-color:#ffe1a5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8be1dd;outline-offset:4px}
+h1,h2{font:normal clamp(36px,5.7vw,64px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:12px 0}
+h2{font-size:clamp(31px,4.2vw,45px)}
+p{margin:8px 0 15px}
+.sub,footer{color:var(--dim);font-size:15px}
+.intro{padding:32px 0 17px}
+.fields{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+.fields label{font-size:13px;color:var(--dim)}
+select{display:block;margin-top:4px;font-size:16px;color:var(--ivory)}
+#sample{align-self:end;margin:0 0 9px 7px}
+.sliders,.risk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,60px);margin:25px 0}
+.value{font-weight:600;gap:6px}
+output{color:var(--gold);font-size:20px}
+input[type=range]{width:100%;margin:10px 0;min-height:23px}
+.limits{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.hotel{margin-top:14px;border-top:4px solid #726b95;background:linear-gradient(#22233e,#1b1d36);padding:0 25px 17px}
+.floor{display:grid;grid-template-columns:180px auto 130px;align-items:center;gap:20px;border-bottom:1px solid var(--rule);padding:20px 0}
+.rate,.gross{font-size:clamp(20px,2.7vw,27px);font-weight:bold;line-height:1.2}
+.gross{text-align:right;color:var(--gold)}
+.windows{display:grid;grid-template-columns:repeat(30,1fr);gap:clamp(3px,.43vw,6px)}
+.windows i{height:48px;background:linear-gradient(transparent 15%,#11152b 15% 21%,transparent 21%),linear-gradient(to right,transparent 45%,#17192c99 45% 54%,transparent 54%),var(--pane,#414468);box-shadow:0 2px #777291,0 0 0 2px #0e1024}
+.windows .lit{--pane:linear-gradient(#fff0ad,#ffb653);box-shadow:0 2px #777291,0 0 0 2px #0e1024,0 0 13px #ffbf521a}
+#message{margin:17px 0 4px}
+section.analysis{border-top:1px solid var(--rule);margin-top:43px;padding-top:33px}
+.risk{grid-template-columns:1.4fr 1fr;gap:32px}
+figure{margin:0;min-width:0}
+svg{width:100%;display:block;overflow:visible;font:14px Arial,sans-serif}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:15px}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:10px 0}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:normal;color:var(--dim);font-size:13px}
+#decision{border-top:1px solid #8d7d58;background:#23253d;padding:22px 25px}
+#decision strong{font-size:22px}
+#apply{background:var(--gold);color:#171930;font-weight:bold;border:none}
+details{margin:30px 0 10px;color:var(--dim);max-width:850px}
+summary{cursor:pointer;color:var(--ivory);font-weight:bold}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px}
+@media(max-width:800px){.risk{grid-template-columns:1fr}.floor{grid-template-columns:1fr auto;gap:13px}.windows{grid-row:2;grid-column:1/-1}.windows i{height:34px}.hotel{padding:0 15px 12px}.sliders{gap:20px}.sub{font-size:14px}#sample{margin:0}}
+@media(max-width:580px){.sliders{grid-template-columns:1fr}.fields label,.fields select{width:100%}header .sub{display:none}.windows{gap:3px}.intro{padding-top:22px}.risk{gap:16px}#decision{padding:18px 15px}svg{font-size:18px}.logo{font-size:15px}.value{font-size:15px}}
+.mp-rail,.mp-rail *{box-sizing:border-box!important;font:600 14px/1.35 Arial,Helvetica,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:#f7f7f2!important}
+.mp-rail{display:flex!important;width:100%!important;align-items:center!important;justify-content:space-between!important;padding:13px max(4%,16px)!important;background:#151c1c!important;gap:10px!important}
+.mp-rail a{text-decoration:none!important;white-space:nowrap!important}
+.mp-rail a:hover,.mp-rail a:focus{text-decoration:underline!important}
+.mp-rail div{display:flex!important;gap:20px!important}
+.mp-rail span{color:#c0cecb!important}
+@media(max-width:630px){.mp-rail span{display:none!important}}</style>
+<div class="mp-rail" role="navigation" aria-label="Portfolio navigation">
+<a href="index.html#night-shift">← All projects</a><span>05 / 06 &nbsp; Night Shift</span>
+<div><a href="https://github.com/MPAghababa/LLMs/tree/main/airbnb">Source ↗</a><a href="the-500-gap.html" aria-label="Next project, The $500 Gap">Next →</a></div></div><main>
+<header><div class="logo">Night Shift</div><span class="sub">A pricing decision in 30 nights</span><button id="reset">Reset example</button></header>
+<section class="intro">
+<div class="eyebrow">01 &nbsp; / &nbsp; Break-even</div>
+<h1 id="title">Four nights to spare.</h1>
+<p id="lede" aria-live="polite"></p>
+</section>
+<div class="fields">
+<label>Market<select id="city"></select></label><label>Listing type<select id="room"></select></label>
+<span class="sub" id="sample"></span>
+</div>
+<div class="sliders">
+<label><span class="value">Baseline bookings <output id="stayLabel" for="stay"></output></span>
+<input id="stay" type="range" min="1" max="29" value="20"><span class="limits"><span>1 night</span><span>29 nights</span></span></label>
+<label><span class="value">Proposed nightly rate <output id="bidLabel" for="bid"></output></span>
+<input id="bid" type="range" min="70" max="150" value="125"><span class="limits"><span id="lo"></span><span id="hi"></span></span></label>
+</div>
+<div class="hotel">
+<div class="floor"><div><div class="eyebrow">Baseline</div><div class="rate" id="now"></div></div><div class="windows" id="oldLights" aria-hidden="true"></div><div class="gross" id="baseGross"></div></div>
+<div class="floor"><div><div id="hurdleName" class="eyebrow">Break-even</div><div class="rate" id="next"></div></div><div class="windows" id="newLights" aria-hidden="true"></div><div class="gross" id="newGross"></div></div>
+<p id="message"></p><div class="sub">Each lit window stands for one booked night. Rates use historical listing medians. Bookings are hypothetical. Gross revenue excludes expenses.</div>
+</div>
+<section class="analysis">
+<div class="eyebrow">02 &nbsp; / &nbsp; Demand uncertainty</div>
+<h2>What if guests walk away?</h2>
+<p>Three assumptions about how strongly bookings respond to price. Each curve passes through your baseline. The dots mark the best tested rate for each assumption.</p>
+<div class="risk">
+<figure><div class="sub">Expected gross revenue over 30 nights</div>
+<svg viewBox="0 0 570 325" role="img" id="plot" aria-label="Simulated revenue by nightly rate"></svg>
+<figcaption class="sub">Nightly rate &nbsp; · &nbsp; Dashed line shows your proposal</figcaption></figure>
+<div><label><span class="value">Strongest response <output id="highLabel" for="high"></output></span>
+<input id="high" type="range" min="2" max="8" value="4" step=".5"><span class="limits"><span>k = 2</span><span>k = 8</span></span></label>
+<table><thead><tr><th>Response</th><th>Nights</th><th>Gross</th><th>Best rate</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="sub">Nights and gross use your proposed rate. Higher k means bookings respond more strongly. All three scenarios are assumptions.</p>
+</div></div>
+<div id="decision"><div class="row"><strong id="choice"></strong><button id="apply">Try this rate</button></div><p id="loss"></p><div class="sub">This rule minimizes the largest revenue gap to the best rate in each of the three scenarios. Economists call that gap regret.</div></div>
+</section>
+<details><summary>Inspect the pricing model</summary>
+<p>Take a 30-night month, baseline rate b, booked nights n and a proposed rate p. You need at least ceil(b × n / p) whole nights to match the baseline. A result above 30 cannot fit in this month.</p>
+<p>For the simulation, the odds of a booking change by a factor of (p / b) raised to −k. Expected booked nights equal 30n / [n + (30 − n) × (p / b)ᵏ]. The low response uses k = 1. The middle response is halfway between 1 and the chosen upper value.</p>
+<p>We compare 81 rates from 70% through 150% of the median in one percentage point steps. Each rate is rounded to cents. We select the rate with the smallest maximum regret, breaking exact ties by proximity to the baseline, then by lower rate.</p>
+<p>The listings provide historical asking prices. They cannot establish the booking response to a new price. The original notebook uses reviews as a demand proxy. This simulator does not infer bookings from reviews or run the notebook’s trained models.</p>
+</details>
+<footer><b>MP Aghababa, PhD</b><span id="source"></span></footer>
+</main>
+<script>const snapshot={
+  "rows": 14822,
+  "markets": [
+    {
+      "city": "Boston",
+      "room": "Entire home/apt",
+      "count": 445,
+      "q1": 14500,
+      "rate": 18800,
+      "q3": 25000
+    },
+    {
+      "city": "Boston",
+      "room": "Private room",
+      "count": 244,
+      "q1": 5500,
+      "rate": 7000,
+      "q3": 9500
+    },
+    {
+      "city": "Boston",
+      "room": "Shared room",
+      "count": 14,
+      "q1": 5000,
+      "rate": 6650,
+      "q3": 8500
+    },
+    {
+      "city": "Chicago",
+      "room": "Entire home/apt",
+      "count": 416,
+      "q1": 9900,
+      "rate": 12900,
+      "q3": 20000
+    },
+    {
+      "city": "Chicago",
+      "room": "Private room",
+      "count": 280,
+      "q1": 4500,
+      "rate": 5900,
+      "q3": 7900
+    },
+    {
+      "city": "Chicago",
+      "room": "Shared room",
+      "count": 21,
+      "q1": 2000,
+      "rate": 2500,
+      "q3": 4500
+    },
+    {
+      "city": "DC",
+      "room": "Entire home/apt",
+      "count": 778,
+      "q1": 11000,
+      "rate": 15900,
+      "q3": 30000
+    },
+    {
+      "city": "DC",
+      "room": "Private room",
+      "count": 336,
+      "q1": 6475,
+      "rate": 8450,
+      "q3": 10925
+    },
+    {
+      "city": "DC",
+      "room": "Shared room",
+      "count": 27,
+      "q1": 3000,
+      "rate": 4500,
+      "q3": 5650
+    },
+    {
+      "city": "LA",
+      "room": "Entire home/apt",
+      "count": 2634,
+      "q1": 10200,
+      "rate": 14900,
+      "q3": 22775
+    },
+    {
+      "city": "LA",
+      "room": "Private room",
+      "count": 1679,
+      "q1": 5000,
+      "rate": 7000,
+      "q3": 9100
+    },
+    {
+      "city": "LA",
+      "room": "Shared room",
+      "count": 195,
+      "q1": 2600,
+      "rate": 3900,
+      "q3": 5000
+    },
+    {
+      "city": "NYC",
+      "room": "Entire home/apt",
+      "count": 3248,
+      "q1": 12000,
+      "rate": 16000,
+      "q3": 22500
+    },
+    {
+      "city": "NYC",
+      "room": "Private room",
+      "count": 3016,
+      "q1": 5500,
+      "rate": 7000,
+      "q3": 9500
+    },
+    {
+      "city": "NYC",
+      "room": "Shared room",
+      "count": 151,
+      "q1": 3850,
+      "rate": 5000,
+      "q3": 7500
+    },
+    {
+      "city": "SF",
+      "room": "Entire home/apt",
+      "count": 814,
+      "q1": 15900,
+      "rate": 22500,
+      "q3": 35000
+    },
+    {
+      "city": "SF",
+      "room": "Private room",
+      "count": 501,
+      "q1": 8000,
+      "rate": 10000,
+      "q3": 14500
+    },
+    {
+      "city": "SF",
+      "room": "Shared room",
+      "count": 23,
+      "q1": 5250,
+      "rate": 7000,
+      "q3": 9750
+    }
+  ],
+  "sha256": "24e246b395754abce8c4551c35b69f8df5ce312054291933ffc2b287f27ed4a3"
+}
+;</script>
+<script>"use strict";
+const grid = Array.from({length:81}, (_,i) => i+70);
+const quote = (rate,pct) => Math.floor((rate*pct+50)/100);
+function hurdle(rate,nights,pct) {
+  const price = quote(rate,pct), baseline = rate*nights;
+  const required = Math.ceil(baseline/price);
+  return {price,baseline,required,feasible:required<=30,difference:nights-required};
+}
+function solve(rate,nights,high) {
+  const prices = grid.map(p => quote(rate,p));
+  const scenarios = [1,(1+high)/2,high].map(k => {
+    const revenue = prices.map(p => p*(30*nights/(nights+(30-nights)*(p/rate)**k)));
+    const best = Math.max(...revenue);
+    return {k,revenue,bestIndex:revenue.indexOf(best)};
+  });
+  const losses = prices.map((_,i) => Math.max(...scenarios.map(s => s.revenue[s.bestIndex]-s.revenue[i])));
+  const chosen = grid.map((_,i)=>i).sort((a,b)=>losses[a]-losses[b] ||
+    Math.abs(grid[a]-100)-Math.abs(grid[b]-100) || a-b)[0];
+  return {prices,scenarios,losses,chosen};
+}
+
+const colors = ["#ffcc79","#9ae6e2","#e2afff"];
+const labels = ["Low","Middle","High"];
+const cash = cents => "$"+(Math.round(cents)/100).toLocaleString("en-US",{
+  minimumFractionDigits:Math.round(cents)%100 ? 2:0, maximumFractionDigits:2});
+const gross = cents => cash(Math.round(cents/100)*100);
+const nightsText = n => n+(n===1?" night":" nights");
+function chart(svg, plan, index) {
+  const {prices,scenarios} = plan;
+  const all = scenarios.flatMap(s=>s.revenue);
+  const low=Math.min(...all), high=Math.max(...all);
+  const x=i=>78+i*5.8, y=v=>274-(v-low)/(high-low)*244;
+  svg.replaceChildren();
+  function mark(tag,attrs,value) {
+    const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for (const [name,v] of Object.entries(attrs)) el.setAttribute(name,String(v));
+    if (value!==undefined) el.textContent=value;
+    svg.append(el);
+  }
+  for (let j=0;j<=4;j++) {
+    const v=low+(high-low)*j/4;
+    mark("line",{x1:78,x2:542,y1:y(v),y2:y(v),stroke:"#3e435f"});
+    mark("text",{x:68,y:y(v)+5,"text-anchor":"end",fill:"#c2c3da"},gross(v));
+    mark("text",{x:x(j*20),y:307,"text-anchor":"middle",fill:"#c2c3da"},gross(prices[j*20]));
+  }
+  mark("line",{x1:x(index),x2:x(index),y1:15,y2:277,stroke:"#fff4d9","stroke-dasharray":"5 5"});
+  scenarios.forEach(({revenue,bestIndex},j)=>{
+    const points=revenue.map((v,i)=>x(i)+","+y(v)).join(" ");
+    mark("polyline",{points,fill:"none",stroke:colors[j],"stroke-width":3});
+    mark("circle",{cx:x(bestIndex),cy:y(revenue[bestIndex]),r:5,fill:colors[j],stroke:"#181932","stroke-width":1.5});
+  });
+}
+function mount(data) {
+  const get=id=>document.getElementById(id);
+  const write=(id,value)=>{get(id).textContent=value;};
+  const cityNames={NYC:"New York City",SF:"San Francisco",DC:"Washington, DC",LA:"Los Angeles"};
+  const unique=key=>[...new Set(data.markets.map(m=>m[key]))];
+  for (const v of unique("city")) get("city").append(new Option(cityNames[v]||v,v));
+  for (const v of unique("room")) get("room").append(new Option(v,v));
+  write("source",data.rows.toLocaleString("en-US")+" historical listings · Offline edition");
+  function lights(id,n) {
+    const row=get(id);
+    if (!row.children.length) for(let i=0;i<30;i++) row.append(document.createElement("i"));
+    Array.from(row.children).forEach((el,i)=>el.classList.toggle("lit",i<n));
+  }
+  function render() {
+    const m=data.markets.find(r=>r.city===get("city").value && r.room===get("room").value);
+    const rate=m.rate, n=Number(get("stay").value), pct=Number(get("bid").value);
+    const high=Number(get("high").value);
+    const {price,baseline,required,feasible,difference}=hurdle(rate,n,pct);
+    const shown=Math.min(30,required);
+    const delta=pct-100;
+    const plan=solve(rate,n,high);
+    const {prices,scenarios,chosen,losses}=plan;
+    const index=grid.indexOf(pct);
+    write("sample",m.count.toLocaleString("en-US")+" listings · Median "+cash(rate)+
+      " · Middle 50% "+cash(m.q1)+"–"+cash(m.q3)+(m.count<50?" · Small sample":""));
+    write("stayLabel",nightsText(n));
+    write("bidLabel",cash(price)+" ("+(delta>0?"+":"")+delta+"%)");
+    get("bid").setAttribute("aria-valuetext",get("bidLabel").textContent);
+    write("lo",cash(prices[0])+"  (−30%)");
+    write("hi",cash(prices[80])+"  (+50%)");
+    write("highLabel","k = "+high);
+    write("now",cash(rate)+" × "+n);
+    write("next",cash(price)+" × "+shown);
+    write("baseGross",cash(baseline)); write("newGross",cash(price*shown));
+    write("hurdleName",feasible ? "Break-even":"At capacity");
+    lights("oldLights",n); lights("newLights",shown);
+    const title = !feasible ? "A full month falls short." : difference>0 ?
+      (difference===4?"Four nights":nightsText(difference))+" to spare." :
+      difference<0 ? nightsText(-difference)+" more to book." : "Every booked night counts.";
+    write("title",title);
+    write("lede", "At "+cash(rate)+" a night, "+nightsText(n)+" "+(n===1?"brings":"bring")+
+      " in "+cash(baseline)+". At "+cash(price)+", you need "+nightsText(required)+" to match or exceed that.");
+    write("message",feasible ? "At "+nightsText(required-1)+", you would fall "+cash(baseline-price*(required-1))+
+      " short. At "+nightsText(required)+", you "+(required*price===baseline?"break even.":"finish "+cash(required*price-baseline)+" ahead.") :
+      "Even at 30 booked nights, you would fall "+cash(baseline-price*30)+" short.");
+    chart(get("plot"),plan,index);
+    get("rows").replaceChildren();
+    scenarios.forEach(({k,revenue,bestIndex},i)=>{
+      const row=document.createElement("tr");
+      const fields=[labels[i]+" · "+k,(revenue[index]/price).toFixed(1),gross(revenue[index]),cash(prices[bestIndex])];
+      fields.forEach((field,j)=>{
+        const cell=document.createElement("td");
+        cell.textContent=field;
+        if(j===0) cell.style.color=colors[i];
+        row.append(cell);
+      });
+      get("rows").append(row);
+    });
+    write("choice","Smallest worst-case gap · "+cash(prices[chosen])+" per night");
+    write("loss","At your "+cash(price)+" rate, the largest gap is "+cash(losses[index])+
+      " over 30 nights. "+(chosen===index?"This is the smallest gap on the grid.":
+      "At "+cash(prices[chosen])+", it falls to "+cash(losses[chosen])+"."));
+    get("apply").disabled=chosen===index;
+    write("apply",chosen===index?"Rate selected":"Try this rate");
+    get("apply").onclick=()=>{get("bid").value=String(grid[chosen]);render();};
+  }
+  function reset() {
+    const defaults={city:"NYC",room:"Entire home/apt",stay:"20",bid:"125",high:"4"};
+    for(const [id,value] of Object.entries(defaults)) get(id).value=value;
+    render();
+  }
+  for(const id of ["stay","bid","high","city","room"]) get(id).oninput=render;
+  get("reset").onclick=reset;
+  reset();
+}
+if(typeof module!=="undefined"&&module.exports) module.exports={solve,hurdle,mount};
+else mount(snapshot);
+</script>
+</html>
