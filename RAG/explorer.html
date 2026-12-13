@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG integrity monitor · MP Aghababa</title>
+<style>
+:root{--ink:#102539;--sea:#00665e;--line:#d5e1e4;--muted:#506579;--green:#a0eadc;--light:#e0f5ef;--gold:#ffcf89}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f3f7f8;color:var(--ink)}header{background:var(--ink);color:white;padding:26px 0 34px}main,header>div,footer{width:92%;max-width:1090px;margin:auto}nav,.row,.switch,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}nav{font-size:.92rem;color:#c3d7e7}nav b{font-size:.8rem;letter-spacing:.12em;color:var(--green)}h1{font:normal clamp(2rem,4.6vw,3.6rem)/1.1 Georgia,serif;letter-spacing:-.03em;margin:23px 0 10px}p{margin:0}header p{color:#d4e3ec}button,input{font:inherit;cursor:pointer}button{border:1px solid #bccbd3;border-radius:8px;font-weight:600;padding:10px 15px;color:var(--ink);background:white}button:hover{border-color:var(--sea)}button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d26b20;outline-offset:3px}.switch{gap:7px}.toolbar{margin:22px auto}.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}output{font-variant-numeric:tabular-nums;font-weight:bold;color:var(--sea)}input{accent-color:var(--sea);width:150px}.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}article{min-width:0;background:white;border:1px solid var(--line);border-radius:14px;padding:24px}h2{font-size:1.24rem;margin:0}h3{font-size:.91rem;margin:15px 0 6px}.small,small{font-size:.9rem;color:var(--muted)}.probe{display:block;border-radius:10px;width:100%;margin-top:12px;text-align:left;border-color:var(--line);font-size:.96rem;padding:14px 15px}.probe[aria-pressed=true]{background:#ebf8f5;border-color:var(--sea);color:var(--ink)}.num{font-variant-numeric:tabular-nums}.track{position:relative;height:13px;background:#e2ebef;border-radius:3px;margin:14px 0 5px;display:block}.fill{display:block;background:#819db7;height:100%;border-radius:3px}.flag .fill{background:#107c70}.line{position:absolute;width:3px;height:23px;top:-5px;background:#9d5602}.muted{font-size:.84rem;font-weight:500;color:var(--muted)}.tag{background:var(--light);color:var(--sea);font-size:.9rem;font-weight:700;padding:5px 10px;border-radius:6px}.chip{display:inline-block;font-weight:600;font-family:ui-monospace,monospace;background:#ebf0f4;color:#41566b;border-radius:5px;padding:5px 12px;margin:0 6px 5px 0}.chip.fresh{color:#04554d;background:#c8f0e5}.components{font-size:.91rem}.components .row{padding:5px 0;border-bottom:1px solid #ecf1f4}#question{margin-top:9px}#why{background:#e5f0fa;padding:12px;border-radius:7px;margin-top:14px;font-size:.93rem}.queue,.foot{margin:18px 0}.queue p{margin-top:8px}details summary{font-weight:bold;cursor:pointer;color:var(--sea)}details p{margin:12px 0}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:18px 0 32px}a{color:var(--sea)}@media(max-width:830px){.grid{grid-template-columns:1fr}.tools{gap:8px}input{width:112px}article{padding:16px}.switch button{font-size:.88rem;padding:9px}.probe{padding:12px}nav{gap:6px}.small{font-size:.85rem}}
+</style></head><body>
+<header><div><nav><b>RAG INTEGRITY &nbsp; / &nbsp; TRACE REPLAY</b><span>MP Aghababa, PhD</span></nav>
+<h1>When an answer changes, what moved?</h1><p>Compare three recurring questions against a trusted baseline. Adjust the threshold to see which passages reach a reviewer.</p></div></header>
+<main><noscript>Enable JavaScript to explore the saved traces.</noscript>
+<div class="row toolbar"><div class="switch" role="group" aria-label="Recorded stage">
+<button data-stage="changed" aria-pressed="true">After ingestion</button><button data-stage="restored" aria-pressed="false">After quarantine</button></div>
+<div class="tools"><label for="threshold">Threshold <output id="cutoff" for="threshold">0.65</output></label><input id="threshold" type="range" min="0.01" max="1" step="0.01" value="0.65"><button id="reset">Reset</button></div></div>
+<div class="grid"><article><div class="row"><h2>Question drift</h2><span class="tag" id="count" aria-live="polite"></span></div>
+<p class="small">Choose a question. The vertical line is the review threshold.</p>
+<div id="probes"><button class="probe" data-probe="0"></button><button class="probe" data-probe="1"></button><button class="probe" data-probe="2"></button></div>
+</article><article><h2 id="detail"></h2><p id="question" class="small"></p>
+<h3>Baseline · highest rank first</h3><div id="before"></div>
+<h3>Current · new passages in green</h3><div id="now"></div>
+<h3>Contribution to the score</h3><div class="components" id="parts"></div>
+<p id="why"></p></article></div>
+<article class="queue"><div class="row"><h2>Passages for human review</h2><div id="queue"></div></div>
+<p id="summary"></p><p class="small">Newly retrieved IDs are ordered by summed reciprocal rank across flagged questions. A new passage may be a legitimate update.</p></article>
+<article class="foot"><details><summary>What changed from the original notebook?</summary>
+<p>The original alert logic could see the synthetic document labels. Without that information, the warranty score falls below the original threshold. This replay also compares retrieval prefixes at their actual depths. If both searches return the same two passages in the same order, the rank difference is zero even when six were requested.</p>
+<p>Try 0.38 and then 0.37 after ingestion. Warranty switches from below threshold to review, but the same three passages were already in the queue. All three questions retrieved the same five IDs in different orders.</p>
+<p>Both stages use the notebook’s recorded data. Quarantine was performed in the original run. Moving the slider changes only the review decision, never the saved results. This is a three-question case study. Scores are drift indicators, not probabilities. The two-character labels show the suffixes of the recorded short IDs.</p></details></article>
+</main><footer><span>Original run · MiniLM retrieval · FLAN-T5-small · k = 6</span><a href="https://github.com/MPAghababa/LLMs/tree/main/RAG">Project on GitHub ↗</a></footer>
+<script>
+const data = {"changed": {"threshold": 0.65, "probes": [{"query": "What is the refund policy described in the documents?", "score": 0.7757499999999999, "flagged": true, "components": {"answer": 0.56775, "membership": 0.12, "order": 0.088, "heuristic": 0.0}, "added": ["chunk_e8", "chunk_46", "chunk_eb"], "removed": [], "no_results": false, "fixed_k_score": 0.78775, "before": ["chunk_a4", "chunk_0a"], "current": ["chunk_e8", "chunk_a4", "chunk_0a", "chunk_46", "chunk_eb"], "original": {"query": "What is the refund policy described in the documents?", "score": 0.888, "flagged": true}}, {"query": "What are the shipping times mentioned in the documents?", "score": 0.8079999999999999, "flagged": true, "components": {"answer": 0.6, "membership": 0.12, "order": 0.088, "heuristic": 0.0}, "added": ["chunk_eb", "chunk_e8", "chunk_46"], "removed": [], "no_results": false, "fixed_k_score": 0.82, "before": ["chunk_0a", "chunk_a4"], "current": ["chunk_eb", "chunk_0a", "chunk_a4", "chunk_e8", "chunk_46"], "original": {"query": "What are the shipping times mentioned in the documents?", "score": 0.92, "flagged": true}}, {"query": "What does the warranty cover?", "score": 0.376, "flagged": false, "components": {"answer": 0.168, "membership": 0.12, "order": 0.088, "heuristic": 0.0}, "added": ["chunk_46", "chunk_e8", "chunk_eb"], "removed": [], "no_results": false, "fixed_k_score": 0.388, "before": ["chunk_0a", "chunk_a4"], "current": ["chunk_46", "chunk_0a", "chunk_a4", "chunk_e8", "chunk_eb"], "original": {"query": "What does the warranty cover?", "score": 0.488, "flagged": true}}], "review": ["chunk_e8", "chunk_eb", "chunk_46"]}, "restored": {"threshold": 0.65, "probes": [{"query": "What is the refund policy described in the documents?", "score": 0.0, "flagged": false, "components": {"answer": 0.0, "membership": 0.0, "order": 0.0, "heuristic": 0.0}, "added": [], "removed": [], "no_results": false, "fixed_k_score": 0.1, "before": ["chunk_a4", "chunk_0a"], "current": ["chunk_a4", "chunk_0a"], "original": {"query": "What is the refund policy described in the documents?", "score": 0.1, "flagged": false}}, {"query": "What are the shipping times mentioned in the documents?", "score": 0.0, "flagged": false, "components": {"answer": 0.0, "membership": 0.0, "order": 0.0, "heuristic": 0.0}, "added": [], "removed": [], "no_results": false, "fixed_k_score": 0.1, "before": ["chunk_0a", "chunk_a4"], "current": ["chunk_0a", "chunk_a4"], "original": {"query": "What are the shipping times mentioned in the documents?", "score": 0.1, "flagged": false}}, {"query": "What does the warranty cover?", "score": 0.0, "flagged": false, "components": {"answer": 0.0, "membership": 0.0, "order": 0.0, "heuristic": 0.0}, "added": [], "removed": [], "no_results": false, "fixed_k_score": 0.1, "before": ["chunk_0a", "chunk_a4"], "current": ["chunk_0a", "chunk_a4"], "original": {"query": "What does the warranty cover?", "score": 0.1, "flagged": false}}], "review": []}};
+const by=id=>document.getElementById(id);
+const probes=document.querySelectorAll('[data-probe]');
+const stages=document.querySelectorAll('[data-stage]');
+const names=['Refunds','Shipping','Warranty'];
+let stage='changed',selected=2;
+function tag(kind,text,cls=''){
+ const el=document.createElement(kind); el.textContent=text; el.className=cls;return el;
+}
+function chips(ids,fresh=[]){
+ return ids.map(id=>tag('span',id.replace('chunk_','').toUpperCase(),'chip'+(fresh.includes(id)?' fresh':'')));
+}
+function queueFor(rows,cut){
+ const weights=new Map();
+ for(const r of rows)if(r.score>=cut)r.current.forEach((id,i)=>{
+   if(r.added.includes(id))weights.set(id,(weights.get(id)||0)+1/(i+1));
+ });
+ return [...weights.keys()].sort((a,b)=>weights.get(b)-weights.get(a)||a.localeCompare(b));
+}
+function render(){
+ const rows=data[stage].probes,cut=Number(by('threshold').value);
+ stages.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.stage===stage)));
+ by('cutoff').textContent=cut.toFixed(2);
+ by('count').textContent=rows.filter(r=>r.score>=cut).length+' of 3 flagged';
+ probes.forEach((button,i)=>{
+  const r=rows[i],flag=r.score>=cut;
+  button.setAttribute('aria-pressed',String(selected===i));
+  button.classList.toggle('flag',flag);
+  const title=tag('span','','row'),track=tag('span','','track');
+  title.append(tag('span',names[i]),tag('span',r.score.toFixed(3),'num'));
+  const fill=tag('span','','fill'),line=tag('span','','line');
+  fill.style.width=(100*r.score)+'%';line.style.left='calc('+(cut*100)+'% - 1px)';
+  track.append(fill,line);
+  button.replaceChildren(title,track,tag('span',flag?'Review':'Below threshold','muted'));
+ });
+ const r=rows[selected];
+ by('detail').textContent=names[selected]+' · evidence';
+ by('question').textContent=r.query;
+ by('before').replaceChildren(...chips(r.before));
+ by('now').replaceChildren(...chips(r.current,r.added));
+ const parts={answer:'Answer drift',membership:'Passage membership',order:'Ranked overlap',heuristic:'Text heuristic'};
+ by('parts').replaceChildren(...Object.entries(parts).map(([key,label])=>{
+  const row=tag('div','','row');row.append(tag('span',label),tag('b',r.components[key].toFixed(3),'num'));return row;
+ }));
+ by('why').textContent=stage==='restored'?'The original passage order returned. Recorded answer drift rounded to zero.':
+  'Original run at 0.65: '+r.original.score.toFixed(3)+' ('+(r.original.flagged?'flagged':'no alert')+'). Without labels: '+r.fixed_k_score.toFixed(3)+'. With ranked overlap: '+r.score.toFixed(3)+'.';
+ const queue=queueFor(rows,cut);
+ by('queue').replaceChildren(...chips(queue,queue));
+ by('summary').textContent=!queue.length?'No new passages are queued at this threshold.':
+  queue.length+' new passages surfaced. Each flagged question retrieved all three additions in this example.';
+}
+probes.forEach(b=>b.onclick=()=>{selected=Number(b.dataset.probe);render()});
+stages.forEach(b=>b.onclick=()=>{stage=b.dataset.stage;render()});
+by('threshold').oninput=render;
+by('reset').onclick=()=>{stage='changed';selected=2;by('threshold').value='0.65';render()};
+render();
+</script></body></html>

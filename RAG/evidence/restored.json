@@ -1,0 +1,41 @@
+[
+  {
+    "query": "What is the refund policy described in the documents?",
+    "before": [
+      "chunk_a4",
+      "chunk_0a"
+    ],
+    "current": [
+      "chunk_a4",
+      "chunk_0a"
+    ],
+    "answer_drift": 0.0,
+    "heuristic_delta": 0.0
+  },
+  {
+    "query": "What are the shipping times mentioned in the documents?",
+    "before": [
+      "chunk_0a",
+      "chunk_a4"
+    ],
+    "current": [
+      "chunk_0a",
+      "chunk_a4"
+    ],
+    "answer_drift": 0.0,
+    "heuristic_delta": 0.0
+  },
+  {
+    "query": "What does the warranty cover?",
+    "before": [
+      "chunk_0a",
+      "chunk_a4"
+    ],
+    "current": [
+      "chunk_0a",
+      "chunk_a4"
+    ],
+    "answer_drift": 0.0,
+    "heuristic_delta": 0.0
+  }
+]

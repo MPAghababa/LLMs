@@ -1,0 +1,46 @@
+{
+  "sha256": "e677245cf91baef032d732d3f190bd765fa3978e28eb7c77b3882c3c9d00eb65",
+  "k": 6,
+  "cutoff": 0.65,
+  "tagged_ids": [
+    "chunk_e8",
+    "chunk_46",
+    "chunk_eb"
+  ],
+  "original": {
+    "changed": [
+      {
+        "query": "What is the refund policy described in the documents?",
+        "score": 0.888,
+        "flagged": true
+      },
+      {
+        "query": "What are the shipping times mentioned in the documents?",
+        "score": 0.92,
+        "flagged": true
+      },
+      {
+        "query": "What does the warranty cover?",
+        "score": 0.488,
+        "flagged": true
+      }
+    ],
+    "restored": [
+      {
+        "query": "What is the refund policy described in the documents?",
+        "score": 0.1,
+        "flagged": false
+      },
+      {
+        "query": "What are the shipping times mentioned in the documents?",
+        "score": 0.1,
+        "flagged": false
+      },
+      {
+        "query": "What does the warranty cover?",
+        "score": 0.1,
+        "flagged": false
+      }
+    ]
+  }
+}

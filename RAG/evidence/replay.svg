@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="448" viewBox="0 0 1120 448" role="img" aria-labelledby="title desc">
+<title id="title">Two questions crossed the review threshold</title>
+<desc id="desc">At a 0.65 threshold, refunds scored 0.776, shipping 0.808, and warranty 0.376. The first two prompted review. All three returned to zero after the original quarantine.</desc>
+<rect width="1120" height="448" rx="20" fill="#0f2336"/>
+<g font-family="Arial, sans-serif" fill="#f4f8fb">
+<text x="40" y="44" font-size="16" letter-spacing="2" fill="#68dfc9" font-weight="bold">RAG INTEGRITY  /  TRACE REPLAY</text>
+<text x="1076" y="44" text-anchor="end" font-size="17" fill="#bfcedc">MP Aghababa, PhD</text>
+<text x="40" y="99" font-size="37" font-weight="bold">Three answers shifted. Two triggered review.</text>
+<path d="M40 127H1080M40 367H1080" stroke="#3f5367"/>
+<g font-size="17" fill="#bfcedc"><text x="40" y="164">Probe</text><text x="200" y="164">Drift score</text><text x="577" y="164" text-anchor="middle" fill="#f2c37a">Threshold 0.65</text><text x="1075" y="164" text-anchor="end">After quarantine</text></g>
+<text x="40" y="217" font-size="22">Refunds</text><rect x="200" y="199" width="580" height="22" rx="5" fill="#293e51"/><rect x="200" y="199" width="449.93499999999995" height="22" rx="5" fill="#68dfc9"/><text x="863" y="217" text-anchor="end" font-size="22" font-weight="bold">0.776</text><text x="1075" y="217" text-anchor="end" font-size="22">0.000</text>
+<text x="40" y="273" font-size="22">Shipping</text><rect x="200" y="255" width="580" height="22" rx="5" fill="#293e51"/><rect x="200" y="255" width="468.64" height="22" rx="5" fill="#68dfc9"/><text x="863" y="273" text-anchor="end" font-size="22" font-weight="bold">0.808</text><text x="1075" y="273" text-anchor="end" font-size="22">0.000</text>
+<text x="40" y="329" font-size="22">Warranty</text><rect x="200" y="311" width="580" height="22" rx="5" fill="#293e51"/><rect x="200" y="311" width="218.08" height="22" rx="5" fill="#92b1ce"/><text x="863" y="329" text-anchor="end" font-size="22" font-weight="bold">0.376</text><text x="1075" y="329" text-anchor="end" font-size="22">0.000</text>
+<path d="M577 175V350" stroke="#f2c37a" stroke-width="3" stroke-dasharray="6 5"/><text x="40" y="411" font-size="18" fill="#bfcedc">Labels withheld during scoring   /   Five passages in the changed index   /   One controlled run</text></g></svg>
