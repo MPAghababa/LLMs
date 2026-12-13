@@ -1,0 +1,21 @@
+{
+  "audit": {
+    "rows": 1000,
+    "profiles": 103,
+    "shared_pairs": 47629,
+    "sourced_pairs": 4818,
+    "crossed_pairs": 42811
+  },
+  "style_rows": 3193,
+  "event_rows": 2741,
+  "excluded_rows": 452,
+  "occasions": 31,
+  "catalog_rows": 11597,
+  "indexed_products": 4278,
+  "reachable_products": 3947,
+  "evidence_edges": 13981,
+  "sources": {
+    "fashion_style_instruct_train.csv": "a70a0af2dad348208b9a4165ece13e7a64cdfe24d8d4b5020c2a7befa8b19e30",
+    "myntra_products_catalog_clean_images.csv": "6babb363b4edcdf229f488861c4ce0d6cd535306b3a21c50e6167ada7db3860d"
+  }
+}

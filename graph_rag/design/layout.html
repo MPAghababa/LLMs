@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Threadline • A fashion graph you can trace</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#171c22;--red:#b6331d;--blue:#1848c1;--green:#00755a;--paper:#fafaf5}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:1080px;margin:auto;padding:0 30px 50px}
+nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:2px solid}
+nav strong{font-size:24px;letter-spacing:-1px}
+nav strong:before{display:inline-grid;place-items:center;content:'T';color:white;background:var(--ink);width:34px;height:34px;border-radius:50%;margin-right:9px}
+button,select,input{font:inherit;color:inherit;background:transparent;cursor:pointer;border:1px solid #8d9494;border-radius:5px;padding:10px 15px}
+button{font-weight:bold}
+button:hover,summary:hover{background:#e9eae3}
+:focus-visible{outline:3px solid #cb6f00;outline-offset:4px}
+nav button{padding:8px 14px;font-size:15px;border:0}
+nav [aria-pressed=true]{background:var(--ink);color:white}
+h1{font-size:clamp(34px,5vw,61px);line-height:1.01;letter-spacing:-.047em;max-width:870px;margin:33px 0 14px}
+h2{letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px;font-size:29px}
+p{margin:.45em 0} .muted,small{color:#505a60;font-size:15px}
+.map{overflow:auto;margin:22px 0 17px}
+svg{display:block;width:100%;height:auto;min-width:670px}
+svg [data-route]{cursor:pointer;transition:opacity .23s}
+svg .faint{opacity:.29}
+svg [data-route]:hover{opacity:1}
+svg .off{visibility:hidden}
+.routes{display:flex;gap:8px;flex-wrap:wrap}
+.routes button{color:var(--c);border:1px solid var(--c);font-size:15px}
+.routes button[aria-pressed=true]{background:var(--c);color:white}
+label{font-weight:bold;font-size:15px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--blue)}
+#exhibit{margin:20px 0 28px;border-left:6px solid var(--c);padding:8px 20px;max-width:870px}
+.tag{font:bold 13px/1.4 monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--c,var(--blue))}
+blockquote{margin:14px 0;font:italic 21px/1.4 Georgia,serif}
+details{margin:22px 0 0;border-top:1px solid;padding:14px 0 0}
+summary{cursor:pointer;font-weight:bold}
+form{margin:25px 0 12px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:10px}
+form select,form input{width:100%;font-weight:normal;font-size:16px;margin-top:5px;padding:11px 8px;background:white}
+form input{cursor:text}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:36px;margin:25px 0}
+#hits button{text-align:left;width:100%;display:block;border-radius:0;border:none;border-top:1px solid #acb2b1;padding:14px 12px;font-size:16px}
+#hits button[aria-pressed=true]{background:var(--blue);color:white}
+#hits span{font-size:14px;font-weight:normal;display:block;margin-top:5px}
+ol{list-style:none;margin:16px 0;padding-left:12px}
+li{padding:0 0 26px 26px;position:relative;border-left:5px solid var(--blue);overflow-wrap:anywhere}
+li:last-child{border-color:transparent;padding-bottom:0}
+li:before{position:absolute;top:0;left:-12px;width:12px;height:12px;border:4px solid var(--blue);border-radius:50%;content:'';background:white}
+li:last-child:before{background:var(--blue)}
+li strong{display:block;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
+footer{border-top:2px solid;padding-top:16px;font-size:14px}
+@media(max-width:790px){main{padding:0 17px 30px}form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}.split{grid-template-columns:1fr;gap:0}nav{gap:10px}nav button{padding:8px}.routes button{padding:8px} .map{border-right:1px solid #ccc}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main>
+<nav aria-label="Views"><strong>Threadline</strong><div><button id="storyBtn" aria-pressed="true">Follow the sandals</button> <button id="searchBtn" aria-pressed="false">Search the graph</button></div></nav>
+<section id="story">
+<h1>How did beach sandals get to a conference?</h1>
+<p>Two routes lead to the same pair. Only one can cite a conference recommendation.</p>
+<div class="map" tabindex="0" aria-label="Route map. Scroll horizontally on small screens.">__MAP__</div>
+<div class="bar">
+<div class="routes"><button id="A" style="--c:var(--red)">A · Shortcut</button><button id="B" style="--c:var(--blue)">B · Same sandals</button><button id="C" style="--c:var(--green)">C · Oxfords</button></div>
+<label><input type="checkbox" id="bound"> Keep each request separate</label>
+</div>
+<article id="exhibit" aria-live="polite">
+<div class="tag" id="label"></div><h2 id="verdict"></h2><p id="reason"></p>
+<blockquote id="quote"></blockquote><div class="muted" id="product"></div>
+</article>
+<button id="replay">Search for these sandals →</button>
+<details><summary>How often can a path cross contexts?</summary>
+<p>In the first 1,000 rows, the shared-description graph permits 47,629 distinct pairs of raw context and text fragment. Of those, 42,811 connect a fragment to a different context from its source. This counts possible paths before filters or a result limit. It says nothing about how often shoppers saw a wrong result.</p>
+<p>The route map shows a reconstructed example. The product match uses category and primary colour only. A mention of gladiator sandals does not establish that this product has gladiator straps.</p></details>
+</section>
+<section id="explorer" hidden>
+<h1>Where does a suggestion come from?</h1>
+<p>Pick an occasion and an item. Each stop takes you closer to the original evidence.</p>
+<form id="query">
+<label>Occasion<select id="event"></select></label>
+<label>Item<select id="kind"></select></label>
+<label>Colour<select id="color"><option value="">Any</option></select></label>
+<label>Department<select id="department"><option value="">Any</option><option>Women</option><option>Men</option><option>Unisex</option></select></label>
+<label>Max. price<input id="ceiling" type="number" placeholder="No limit" min="0" step="1"></label>
+</form>
+<div class="bar"><div id="status" role="status"></div><button id="reset">Reset</button></div>
+<div class="split"><div id="hits"></div><div><ol id="trace" aria-live="polite"></ol></div></div>
+<p class="muted">Ordered by the number of distinct style records supporting the occasion, colour and item, then lowest catalog price and product ID. The first supporting record is shown. Prices use the original CSV units.</p>
+<details><summary>What exactly counts as a match?</summary><p>Each request keeps its own occasion and suggestions. A rule-based extractor finds a colour near an item in a suggestion. A catalog product must match that primary colour and end with a recognized item name. The wording of the suggestion can describe extra features that the catalog match does not verify.</p>
+<p>This local snapshot covers 31 occasions. It skips records without a recognized occasion, uses only the departments listed above and makes no claim about inventory, fit or personal preference.</p></details>
+</section>
+<footer class="bar"><b>MP Aghababa, PhD</b><span>Offline edition &nbsp; / &nbsp; No network requests</span></footer>
+</main>
+<script>const graph=__GRAPH__;</script>
+<script>__JS__</script>
+</html>
