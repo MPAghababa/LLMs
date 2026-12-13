@@ -8,7 +8,7 @@ Six research notebooks on how models explain, retrieve, rank and act on informat
 
 **Can the same prompt produce different explanations for a retail investor, an analyst and a CFO?**
 
-[Open the experiment](Transformer%20surgery/finance_focused_LLM_steering.ipynb) · [Read the PDF](Transformer%20surgery/finance_focused_LLM_steering.pdf)
+[Explore the project](Transformer%20surgery/) · [Notebook](Transformer%20surgery/finance_focused_LLM_steering.ipynb) · [PDF](Transformer%20surgery/finance_focused_LLM_steering.pdf)· 
 
 I used Qwen2.5-1.5B-Instruct to generate explanations of 20 finance topics for three audiences. I measured how strongly the hidden states separated those audiences at each layer. Layer 27 scored highest in this run. I then added an audience-specific vector during generation and compared responses to five held-out prompts.
 
